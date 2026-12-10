@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 6 - Like or Dislike</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Lab 6</h1>
+      <p class="subtitle">Like or dislike</p>
+    </header>
+
+    <section class="reaction-section" aria-label="Like or dislike voting">
+      <button
+        type="button"
+        id="likeBtn"
+        class="reaction-btn like-btn"
+        aria-label="Like"
+        aria-pressed="false"
+      >
+        <span class="emoji" aria-hidden="true">👍</span>
+        <span id="likeCount" class="count">100</span>
+      </button>
+
+      <button
+        type="button"
+        id="dislikeBtn"
+        class="reaction-btn dislike-btn"
+        aria-label="Dislike"
+        aria-pressed="false"
+      >
+        <span class="emoji" aria-hidden="true">👎</span>
+        <span id="dislikeCount" class="count">20</span>
+      </button>
+    </section>
+
+    <section class="comments-form-section" aria-labelledby="commentsHeading">
+      <h2 id="commentsHeading">Comments</h2>
+      <form id="commentForm" class="comment-form" novalidate>
+        <label for="commentInput" class="sr-only">Write a comment</label>
+        <textarea
+          id="commentInput"
+          class="comment-textarea"
+          rows="4"
+          placeholder="Write a comment..."
+        ></textarea>
+
+        <div class="action-buttons">
+          <button type="submit" id="submitBtn" class="btn btn-submit">Submit</button>
+          <button type="button" id="clearBtn" class="btn btn-clear">Clear</button>
+        </div>
+      </form>
+
+      <div
+        id="statusMessage"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </section>
+
+    <section class="comments-display-section" aria-label="Submitted comments">
+      <ul id="commentsList" class="comments-list"></ul>
+      <p id="emptyComments" class="empty-comments">No comments yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
